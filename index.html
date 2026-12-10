@@ -5,38 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="UGRA">
-<meta name="theme-color" content="#0b4743">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f5fb">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <title>UGRA Bagasi</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #0b4743; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #wrap { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); background: #f4f6f5; }
+  html, body { margin: 0; height: 100%; background: #f4f5fb; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #wrap { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: 0; background: #f4f5fb; }
   iframe { border: 0; width: 100%; height: 100%; display: block; }
-  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff;
-            background: linear-gradient(160deg, #0f5c57, #0a3c39); transition: opacity .3s; z-index: 2; text-align: center; padding: 24px; }
-  #splash img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-  #splash b { font-size: 22px; letter-spacing: .5px; }
-  #splash span { color: #9cc9c3; font-size: 14px; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #1b1d3a;
+            background: radial-gradient(900px 500px at 0% 0%, #d6d5ff, transparent 60%), radial-gradient(700px 400px at 100% 100%, #d9e6ff, transparent 60%), #f4f5fb;
+            transition: opacity .3s; z-index: 2; text-align: center; padding: 24px; }
+  #splash img { width: 96px; height: 96px; border-radius: 26px; box-shadow: 0 16px 36px rgba(79,70,229,.3); }
+  #splash b { font-size: 22px; font-weight: 800; }
+  #splash span { color: #8a8fa8; font-size: 14px; }
   #splash.off { opacity: 0; pointer-events: none; }
-  .dots i { display: inline-block; width: 7px; height: 7px; margin: 0 3px; border-radius: 50%; background: #d98a1c; animation: b 1s infinite alternate; }
+  .dots i { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%; background: #5b5bf0; animation: b 1s infinite alternate; }
   .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
   @keyframes b { to { opacity: .2; transform: translateY(-4px); } }
-  #retry { display: none; margin-top: 8px; background: #fff; color: #0b4743; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; font-size: 15px; }
+  .btn { border: 0; border-radius: 14px; padding: 13px 18px; font-weight: 700; font-size: 15px; background: linear-gradient(135deg, #6d6af7, #4f46e5); color: #fff; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
+  .btn.alt { background: #eef0ff; color: #4f46e5; }
+  #retry { display: none; margin-top: 8px; }
+  /* lembar PDF */
+  #pdf { position: fixed; inset: 0; z-index: 5; background: rgba(27,29,58,.45); display: none; align-items: flex-end; }
+  #pdf.on { display: flex; }
+  #pdf .sheet { background: #fff; width: 100%; border-radius: 26px 26px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); text-align: center; }
+  #pdf .ic { width: 64px; height: 64px; border-radius: 20px; background: #fdecee; color: #ef4f5f; display: grid; place-items: center; margin: 0 auto 10px; font-weight: 800; }
+  #pdf b { display: block; font-size: 16px; color: #1b1d3a; word-break: break-word; }
+  #pdf p { color: #8a8fa8; font-size: 13px; margin: 4px 0 16px; }
+  #pdf .col { display: grid; gap: 10px; }
 </style>
 </head>
 <body>
   <div id="splash">
-    <img src="icon-180.png" alt="">
+    <img src="icon-180.png?v=2" alt="">
     <b>UGRA Bagasi</b>
     <span id="msg">Membuka aplikasi…</span>
     <div class="dots" id="dots"><i></i><i></i><i></i></div>
-    <button id="retry" onclick="location.reload()">Coba lagi</button>
+    <button class="btn" id="retry" onclick="location.reload()">Coba lagi</button>
   </div>
-  <div id="wrap"><iframe id="app" title="UGRA Bagasi" allow="clipboard-write"></iframe></div>
+  <div id="wrap"><iframe id="app" title="UGRA Bagasi" allow="clipboard-write; web-share"></iframe></div>
+  <div id="pdf"><div class="sheet">
+    <div class="ic">PDF</div><b id="pdfName"></b><p id="pdfSize"></p>
+    <div class="col">
+      <button class="btn" id="pdfShare">Bagikan / Simpan ke File</button>
+      <a class="btn alt" id="pdfOpen" target="_blank">Buka PDF</a>
+      <button class="btn alt" id="pdfClose">Tutup</button>
+    </div>
+  </div></div>
 <script>
   // Alamat web app Apps Script (deployment "UGRA Bagasi"). Kalau URL deployment berubah, ganti di sini saja.
   var APP_URL = 'https://script.google.com/macros/s/AKfycbxkNsHrFv4gv6NQfK7tmtkKrSTz4nLmtd7kD5XVWJDrmomcExuxYK2a7tNsMge5DAFm/exec';
@@ -50,14 +69,39 @@
   frame.src = APP_URL + location.search;
   frame.addEventListener('load', function () { done = true; setTimeout(function () { splash.classList.add('off'); }, 600); });
 
-  // Server Google kadang butuh waktu untuk "bangun".
   setTimeout(function () { if (!done) msg.textContent = 'Server sedang bangun, tunggu sebentar…'; }, 8000);
   setTimeout(function () {
     if (done) return;
     msg.textContent = navigator.onLine === false ? 'Tidak ada internet. Periksa koneksi lalu coba lagi.' : 'Lama sekali. Coba lagi?';
     document.getElementById('dots').style.display = 'none';
-    document.getElementById('retry').style.display = 'inline-block';
+    document.getElementById('retry').style.display = 'inline-flex';
   }, 45000);
+
+  // ---- Jembatan PDF: halaman aplikasi (di dalam iframe Google) mengirim PDF ke sini, lalu dibagikan/disimpan lewat iPhone ----
+  var pdfFile = null, pdfUrl = null;
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+    if (d.ugra === 'hello' && e.source) e.source.postMessage({ ugra: 'wrapper' }, '*');
+    if (d.ugra === 'pdf' && d.b64) showPdf(d.nama || 'dokumen.pdf', d.b64);
+  });
+  function showPdf(nama, b64) {
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    try { pdfFile = new File([blob], nama, { type: 'application/pdf' }); } catch (err) { pdfFile = null; }
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(blob);
+    document.getElementById('pdfName').textContent = nama;
+    document.getElementById('pdfSize').textContent = Math.round(bytes.length / 1024) + ' KB';
+    var o = document.getElementById('pdfOpen'); o.href = pdfUrl; o.setAttribute('download', nama);
+    document.getElementById('pdfShare').style.display = pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] }) ? '' : 'none';
+    document.getElementById('pdf').classList.add('on');
+  }
+  document.getElementById('pdfShare').onclick = function () {
+    navigator.share({ files: [pdfFile], title: pdfFile.name }).catch(function () {});
+  };
+  document.getElementById('pdfClose').onclick = function () { document.getElementById('pdf').classList.remove('on'); };
 </script>
 </body>
 </html>
