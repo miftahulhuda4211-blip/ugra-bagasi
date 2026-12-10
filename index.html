@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UGRA">
+<meta name="theme-color" content="#0b4743">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>UGRA Bagasi</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b4743; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #wrap { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); background: #f4f6f5; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff;
+            background: linear-gradient(160deg, #0f5c57, #0a3c39); transition: opacity .3s; z-index: 2; text-align: center; padding: 24px; }
+  #splash img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  #splash b { font-size: 22px; letter-spacing: .5px; }
+  #splash span { color: #9cc9c3; font-size: 14px; }
+  #splash.off { opacity: 0; pointer-events: none; }
+  .dots i { display: inline-block; width: 7px; height: 7px; margin: 0 3px; border-radius: 50%; background: #d98a1c; animation: b 1s infinite alternate; }
+  .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes b { to { opacity: .2; transform: translateY(-4px); } }
+  #retry { display: none; margin-top: 8px; background: #fff; color: #0b4743; border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icon-180.png" alt="">
+    <b>UGRA Bagasi</b>
+    <span id="msg">Membuka aplikasi…</span>
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
+    <button id="retry" onclick="location.reload()">Coba lagi</button>
+  </div>
+  <div id="wrap"><iframe id="app" title="UGRA Bagasi" allow="clipboard-write"></iframe></div>
+<script>
+  // Alamat web app Apps Script (deployment "UGRA Bagasi"). Kalau URL deployment berubah, ganti di sini saja.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxkNsHrFv4gv6NQfK7tmtkKrSTz4nLmtd7kD5XVWJDrmomcExuxYK2a7tNsMge5DAFm/exec';
+
+  var frame = document.getElementById('app');
+  var splash = document.getElementById('splash');
+  var msg = document.getElementById('msg');
+  var done = false;
+
+  // ?lacak=KODE ikut diteruskan, jadi link ini juga bisa dipakai untuk halaman lacak customer.
+  frame.src = APP_URL + location.search;
+  frame.addEventListener('load', function () { done = true; setTimeout(function () { splash.classList.add('off'); }, 600); });
+
+  // Server Google kadang butuh waktu untuk "bangun".
+  setTimeout(function () { if (!done) msg.textContent = 'Server sedang bangun, tunggu sebentar…'; }, 8000);
+  setTimeout(function () {
+    if (done) return;
+    msg.textContent = navigator.onLine === false ? 'Tidak ada internet. Periksa koneksi lalu coba lagi.' : 'Lama sekali. Coba lagi?';
+    document.getElementById('dots').style.display = 'none';
+    document.getElementById('retry').style.display = 'inline-block';
+  }, 45000);
+</script>
+</body>
+</html>
