@@ -13,8 +13,9 @@
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <title>UGRA Bagasi</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #3d7ef2; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #f4f7fc; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   #wrap { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: 0; background: #f4f7fc; }
+  #band { position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #3d7ef2; z-index: 1; }
   #probe { position: fixed; left: 0; bottom: 0; width: 0; height: 0; padding-bottom: env(safe-area-inset-bottom); visibility: hidden; pointer-events: none; }
   iframe { border: 0; width: 100%; height: 100%; display: block; }
   #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #1b1d3a;
@@ -48,6 +49,7 @@
     <div class="dots" id="dots"><i></i><i></i><i></i></div>
     <button class="btn" id="retry" onclick="location.reload()">Coba lagi</button>
   </div>
+  <div id="band"></div>
   <div id="probe"></div>
   <div id="wrap"><iframe id="app" title="UGRA Bagasi" allow="clipboard-write; web-share"></iframe></div>
   <div id="pdf"><div class="sheet">
@@ -75,7 +77,7 @@
   var wrap = document.getElementById('wrap');
   function pasLayar() {
     wrap.style.height = ''; wrap.style.bottom = '';
-    if (!navigator.standalone) return;
+    if (!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches))) return;
     var atas = wrap.getBoundingClientRect().top;
     var tegak = window.innerHeight >= window.innerWidth;
     var H = tegak ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
