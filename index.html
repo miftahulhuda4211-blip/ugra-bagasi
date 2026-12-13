@@ -79,6 +79,9 @@
     wrap.style.height = ''; wrap.style.bottom = '';
     if (!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches))) return;
     var atas = wrap.getBoundingClientRect().top;
+    // Status bar biasa (ikon lama, belum dipasang ulang): jendela sudah dimulai di bawah status bar, jadi tinggi layar
+    // penuh justru membuat menu bawah terdorong keluar layar. Hanya perpanjang kalau aplikasi memang menutupi status bar.
+    if (atas < 1) return;
     var tegak = window.innerHeight >= window.innerWidth;
     var H = tegak ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
     if (H - atas > wrap.getBoundingClientRect().height + 1) { wrap.style.bottom = 'auto'; wrap.style.height = (H - atas) + 'px'; }
