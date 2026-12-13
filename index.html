@@ -7,14 +7,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="UGRA">
-<meta name="theme-color" content="#f4f5fb">
+<meta name="theme-color" content="#9fcdff">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <title>UGRA Bagasi</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #f4f5fb; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #wrap { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: 0; background: #f4f5fb; }
+  html, body { margin: 0; height: 100%; background: #9fcdff; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #wrap { position: fixed; top: env(safe-area-inset-top); left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: 0; background: #f4f7fc; }
+  #probe { position: fixed; left: 0; bottom: 0; width: 0; height: 0; padding-bottom: env(safe-area-inset-bottom); visibility: hidden; pointer-events: none; }
   iframe { border: 0; width: 100%; height: 100%; display: block; }
   #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #1b1d3a;
             background: radial-gradient(900px 500px at 0% 0%, #d6d5ff, transparent 60%), radial-gradient(700px 400px at 100% 100%, #d9e6ff, transparent 60%), #f4f5fb;
@@ -47,6 +48,7 @@
     <div class="dots" id="dots"><i></i><i></i><i></i></div>
     <button class="btn" id="retry" onclick="location.reload()">Coba lagi</button>
   </div>
+  <div id="probe"></div>
   <div id="wrap"><iframe id="app" title="UGRA Bagasi" allow="clipboard-write; web-share"></iframe></div>
   <div id="pdf"><div class="sheet">
     <div class="ic">PDF</div><b id="pdfName"></b><p id="pdfSize"></p>
@@ -67,6 +69,28 @@
 
   // ?lacak=KODE ikut diteruskan, jadi link ini juga bisa dipakai untuk halaman lacak customer.
   frame.src = APP_URL + location.search;
+
+  // Bingkai aplikasi selalu sampai ke dasar layar. Di aplikasi layar utama iPhone, tinggi jendela kadang
+  // terpotong setinggi status bar sehingga ada ruang kosong di bawah; tinggi layar asli dipakai sebagai gantinya.
+  var wrap = document.getElementById('wrap');
+  function pasLayar() {
+    wrap.style.height = ''; wrap.style.bottom = '';
+    if (!navigator.standalone) return;
+    var atas = wrap.getBoundingClientRect().top;
+    var tegak = window.innerHeight >= window.innerWidth;
+    var H = tegak ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+    if (H - atas > wrap.getBoundingClientRect().height + 1) { wrap.style.bottom = 'auto'; wrap.style.height = (H - atas) + 'px'; }
+  }
+  pasLayar();
+  window.addEventListener('resize', pasLayar);
+  window.addEventListener('orientationchange', function () { setTimeout(pasLayar, 300); });
+  function safeBawah() {
+    var p = document.getElementById('probe');
+    var b = parseFloat(getComputedStyle(p).paddingBottom) || 0;
+    // jarak dari dasar bingkai ke dasar layar (kalau bingkai belum sampai bawah, sisa itu tidak perlu dihitung)
+    var sisa = Math.max(0, window.innerHeight - wrap.getBoundingClientRect().bottom);
+    return Math.max(0, b - sisa);
+  }
   frame.addEventListener('load', function () { done = true; setTimeout(function () { splash.classList.add('off'); }, 600); });
 
   setTimeout(function () { if (!done) msg.textContent = 'Server sedang bangun, tunggu sebentar…'; }, 8000);
@@ -82,7 +106,7 @@
   window.addEventListener('message', function (e) {
     var d = e.data || {};
     if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
-    if (d.ugra === 'hello' && e.source) e.source.postMessage({ ugra: 'wrapper' }, '*');
+    if (d.ugra === 'hello' && e.source) e.source.postMessage({ ugra: 'wrapper', safeB: safeBawah() }, '*');
     if (d.ugra === 'pdf' && d.b64) showPdf(d.nama || 'dokumen.pdf', d.b64);
   });
   function showPdf(nama, b64) {
