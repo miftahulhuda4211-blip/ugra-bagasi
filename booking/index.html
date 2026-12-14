@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UGRA Bagasi · Booking & Tracking Kairo ⇄ Jakarta</title>
+<meta name="description" content="Jasa bagasi Kairo ⇄ Jakarta. Lihat jadwal terbang, booking lewat WhatsApp, dan pantau perjalanan barang Anda.">
+<meta property="og:title" content="UGRA Bagasi · Kairo ⇄ Jakarta">
+<meta property="og:description" content="Lihat jadwal terbang, booking, dan pantau perjalanan bagasi Anda secara langsung.">
+<meta property="og:image" content="https://miftahulhuda4211-blip.github.io/ugra-bagasi/icon-512.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06283f">
+<link rel="icon" type="image/png" href="../icon-192.png?v=3">
+<link rel="apple-touch-icon" href="../icon-180.png?v=3">
+<style>
+  html, body { margin: 0; height: 100%; background: #031a2b; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #muat { position: fixed; inset: 0; display: grid; place-items: center; color: #e8c36a; font: 600 15px system-ui, -apple-system, sans-serif; letter-spacing: 2px; transition: opacity .3s; }
+  #muat.off { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="muat">UGRA BAGASI…</div>
+<iframe id="f" title="UGRA Bagasi" allow="clipboard-write; web-share"></iframe>
+<script>
+  // Halaman umum: jadwal & tracking trip + booking. ?lacak=KODE ikut diteruskan.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxkNsHrFv4gv6NQfK7tmtkKrSTz4nLmtd7kD5XVWJDrmomcExuxYK2a7tNsMge5DAFm/exec';
+  var f = document.getElementById('f');
+  f.src = APP_URL + (/[?&]lacak=/.test(location.search) ? location.search : '?jadwal');
+  f.onload = function () { document.getElementById('muat').classList.add('off'); };
+</script>
+</body>
+</html>
