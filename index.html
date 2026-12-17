@@ -33,7 +33,12 @@
   #retry { display: none; margin-top: 8px; }
   /* lembar PDF */
   #pdf { position: fixed; inset: 0; z-index: 5; background: rgba(27,29,58,.45); display: none; align-items: flex-end; }
-  #pdf.on { display: flex; }
+  #pdf.on, #wa.on { display: flex; }
+  #wa { position: fixed; inset: 0; z-index: 5; background: rgba(27,29,58,.45); display: none; align-items: flex-end; }
+  #wa .sheet { background: #fff; width: 100%; border-radius: 26px 26px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); text-align: center; }
+  #wa .ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; margin: 0 auto 10px; font-weight: 800; }
+  #wa b { display: block; font-size: 16px; color: #111113; } #wa p { color: #8a8fa8; font-size: 13px; margin: 4px 0 16px; } #wa p b { display: inline; font-size: 13px; color: #111113; }
+  #wa .col { display: grid; gap: 10px; }
   #pdf .sheet { background: #fff; width: 100%; border-radius: 26px 26px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); text-align: center; }
   #pdf .ic { width: 64px; height: 64px; border-radius: 20px; background: #fdecee; color: #ef4f5f; display: grid; place-items: center; margin: 0 auto 10px; font-weight: 800; }
   #pdf b { display: block; font-size: 16px; color: #111113; word-break: break-word; }
@@ -52,6 +57,14 @@
   <div id="band"></div>
   <div id="probe"></div>
   <div id="wrap"><iframe id="app" title="UGRA Bagasi" allow="clipboard-write; web-share"></iframe></div>
+  <div id="wa" class="lembar"><div class="sheet">
+    <div class="ic" style="background:#e6f6ec;color:#1f9d55">WA</div><b id="waNama">Kirim pesan</b><p>Pilih <b>WhatsApp Business</b> di menu Bagikan, lalu pilih chat customer. Pesan lengkap ikut terkirim.</p>
+    <div class="col">
+      <button class="btn" id="waShare" style="background:#1f9d55">Bagikan ke WA Business</button>
+      <a class="btn alt" id="waOpen">Buka di WhatsApp biasa</a>
+      <button class="btn alt" id="waClose">Tutup</button>
+    </div>
+  </div></div>
   <div id="pdf"><div class="sheet">
     <div class="ic">PDF</div><b id="pdfName"></b><p id="pdfSize"></p>
     <div class="col">
@@ -113,9 +126,24 @@
     if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
     if (d.ugra === 'hello' && e.source) e.source.postMessage({ ugra: 'wrapper', safeB: safeBawah() }, '*');
     if (d.ugra === 'pdf' && d.b64) showPdf(d.nama || 'dokumen.pdf', d.b64);
+    if (d.ugra === 'wa' && /^https:\/\/wa\.me\//.test(String(d.url || ''))) showWa(d.url, String(d.text || ''), String(d.nama || ''));
     // buka WhatsApp / WhatsApp Business dari aplikasi (iframe tidak boleh membuka skema aplikasi sendiri)
     if (d.ugra === 'open' && /^(whatsapp-business|whatsapp):\/\/send\?|^https:\/\/wa\.me\//.test(String(d.url || ''))) location.href = d.url;
   });
+  // Pesan WA: lewat menu Bagikan iPhone teks lengkap bisa masuk ke WhatsApp Business (link wa.me hanya membuka WA biasa)
+  var waText = '';
+  function showWa(url, text, nama) {
+    waText = text;
+    document.getElementById('waNama').textContent = nama ? 'Kirim pesan ke ' + nama : 'Kirim pesan';
+    document.getElementById('waOpen').href = url;
+    document.getElementById('waShare').style.display = navigator.share ? '' : 'none';
+    document.getElementById('wa').classList.add('on');
+  }
+  document.getElementById('waShare').onclick = function () {
+    navigator.share({ text: waText }).then(function () { document.getElementById('wa').classList.remove('on'); }).catch(function () {});
+  };
+  document.getElementById('waOpen').onclick = function () { document.getElementById('wa').classList.remove('on'); };
+  document.getElementById('waClose').onclick = function () { document.getElementById('wa').classList.remove('on'); };
   function showPdf(nama, b64) {
     var bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
