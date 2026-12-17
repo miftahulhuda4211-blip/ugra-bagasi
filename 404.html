@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGRA Bagasi · Lacak</title><meta name="theme-color" content="#06283f">
+<script>
+  // Link pendek lacak: /ugra-bagasi/UG2612-ABCDE → halaman lacak resi itu
+  var seg = location.pathname.replace(/\/+$/, '').split('/').pop() || '';
+  var base = location.pathname.indexOf('/ugra-bagasi/') === 0 ? '/ugra-bagasi/' : '/';
+  location.replace(base + 'booking/' + (/^UG[0-9A-Z]{2,6}-[0-9A-Z]{3,8}$/i.test(seg) ? '?lacak=' + encodeURIComponent(seg.toUpperCase()) : ''));
+</script></head><body style="background:#031a2b"></body></html>
