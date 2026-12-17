@@ -113,6 +113,8 @@
     if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
     if (d.ugra === 'hello' && e.source) e.source.postMessage({ ugra: 'wrapper', safeB: safeBawah() }, '*');
     if (d.ugra === 'pdf' && d.b64) showPdf(d.nama || 'dokumen.pdf', d.b64);
+    // buka WhatsApp / WhatsApp Business dari aplikasi (iframe tidak boleh membuka skema aplikasi sendiri)
+    if (d.ugra === 'open' && /^(whatsapp-business|whatsapp):\/\/send\?|^https:\/\/wa\.me\//.test(String(d.url || ''))) location.href = d.url;
   });
   function showPdf(nama, b64) {
     var bin = atob(b64), bytes = new Uint8Array(bin.length);
